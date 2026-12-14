@@ -11,15 +11,108 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { identity, services } from "@/content/en";
+import { identity, projects, services } from "@/content/en";
 import { Contact } from "@/components/contact";
 
 import { Convergence } from "@/components/convergence";
 
 const year = new Date().getFullYear();
+const u = identity.url;
+const person = { "@id": u + "/#person" };
+const org = { "@id": u + "/#prisma" };
+const address = {
+  "@type": "PostalAddress",
+  addressLocality: "Zagreb",
+  addressCountry: "HR",
+};
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": u + "/#website",
+      url: u,
+      name: identity.name,
+      description: identity.description,
+      publisher: org,
+      inLanguage: "en",
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": u + "/#webpage",
+      url: u,
+      name: identity.title,
+      description: identity.description,
+      isPartOf: { "@id": u + "/#website" },
+      mainEntity: person,
+      primaryImageOfPage: u + "/og/prism-1200x630.jpg",
+      inLanguage: "en",
+    },
+    {
+      "@type": "Person",
+      ...person,
+      name: identity.person,
+      url: u,
+      email: "mailto:" + identity.email,
+      jobTitle: "Independent full-stack developer",
+      worksFor: org,
+      address,
+      sameAs: identity.profiles.map(([, href]) => href),
+      knowsAbout: services.map(([title]) => title),
+    },
+    {
+      "@type": "ProfessionalService",
+      ...org,
+      name: identity.name,
+      url: u,
+      slogan: identity.tagline,
+      description: identity.description,
+      email: identity.email,
+      image: u + "/og/prism-1200x630.jpg",
+      logo: u + "/og/icon-512.png",
+      founder: person,
+      address,
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Services",
+        itemListElement: services.map(([name, description]) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name, description },
+        })),
+      },
+    },
+    {
+      "@type": "ItemList",
+      "@id": u + "/#work",
+      name: "Selected work",
+      itemListElement: projects.map((p, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: {
+          "@type": "CreativeWork",
+          name: p.name,
+          genre: p.category,
+          abstract: p.brief,
+          description: p.approach,
+          url: p.url,
+          image: `${u}/work/${p.id}.webp`,
+          creator: person,
+        },
+      })),
+    },
+  ],
+};
+
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        // Escape "<" so content can never close the script tag.
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <a className="skip" href="#main">
         Skip to content
       </a>

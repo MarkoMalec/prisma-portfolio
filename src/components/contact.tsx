@@ -43,6 +43,12 @@ export function Contact() {
       action="/api/contact"
       className="inquiry"
       onSubmit={submit}
+      // WebMCP declarative tool, so browser agents can send an inquiry. Spread because React's types don't know these attributes yet.
+      {...{
+        toolname: "send_project_inquiry",
+        tooldescription:
+          "Send Marko Malec a project inquiry with your name, email address and a short description of what you want to build.",
+      }}
     >
       <fieldset disabled={state === "pending"}>
         <label htmlFor="name">

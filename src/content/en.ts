@@ -1,4 +1,11 @@
 export const identity = {
+  url: "https://prisma.markomalec.com",
+  name: "Prisma",
+  person: "Marko Malec",
+  title: "Prisma by Marko Malec — Full-Stack Developer in Zagreb",
+  tagline: "Complexity, made clear.",
+  description:
+    "Marko Malec is an independent full-stack developer in Zagreb, Croatia. Prisma builds custom websites, full-stack applications, SaaS, e-commerce and AI agents for businesses.",
   email: "info@markomalec.com",
   profiles: [
     ["GitHub", "https://github.com/markomalec"],
