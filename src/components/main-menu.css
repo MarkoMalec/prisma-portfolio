@@ -1,0 +1,398 @@
+.menu-toggle {
+  display: flex;
+  align-items: center;
+  gap: 1.1em;
+  font-size: clamp(11px, 0.82vw, 16px);
+  min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
+}
+.menu-label {
+  overflow: hidden;
+  height: 1.4em;
+}
+.menu-label > span {
+  display: grid;
+  transition: transform 0.65s cubic-bezier(0.76, 0, 0.14, 1);
+}
+.menu-bars {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 44px;
+}
+.menu-bars i {
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  transform: translateY(-4px);
+  transition: transform 0.55s cubic-bezier(0.76, 0, 0.14, 1);
+}
+.menu-bars i + i {
+  transform: translateY(4px);
+}
+.main-menu:not([data-closing]) .menu-bars i {
+  transform: rotate(45deg);
+}
+.main-menu:not([data-closing]) .menu-bars i + i {
+  transform: rotate(-45deg);
+}
+.main-menu:not([data-closing]) .menu-label > span {
+  transform: translateY(-50%);
+}
+@starting-style {
+  .main-menu:not([data-closing]) .menu-bars i {
+    transform: translateY(-4px);
+  }
+  .main-menu:not([data-closing]) .menu-bars i + i {
+    transform: translateY(4px);
+  }
+  .main-menu:not([data-closing]) .menu-label > span {
+    transform: none;
+  }
+}
+@media (hover: hover) {
+  .menu-toggle:hover .menu-bars i {
+    background: var(--rainbow);
+  }
+}
+html:has(.main-menu[open]) {
+  overflow: hidden;
+}
+.site-header:has(.main-menu[open]) > .wrap :is(.brand, .menu-toggle) {
+  visibility: hidden;
+}
+.main-menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  max-width: none;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--ink);
+  overflow: hidden;
+}
+.main-menu::backdrop {
+  background: transparent;
+}
+.menu-bar {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  inset-inline: 0;
+  height: var(--bar);
+}
+[data-scrolled] .menu-bar {
+  height: min(72px, var(--bar));
+}
+.menu-curtain {
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--bg);
+}
+.menu-body {
+  position: relative;
+  isolation: isolate;
+  min-height: 100%;
+  display: grid;
+  overflow: hidden;
+}
+.menu-body:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url(/images/grain.png);
+  opacity: 0.055;
+}
+.menu-art {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  touch-action: pan-y;
+  mask-image:
+    linear-gradient(to right, #000 22%, #000b 31%, transparent 43%),
+    linear-gradient(to bottom, #0001, #0003 9%, #000 26%);
+  mask-composite: intersect;
+}
+.menu-optics {
+  position: absolute;
+  width: max(66vw, 108dvh);
+  aspect-ratio: 1;
+  left: 18%;
+  top: 53%;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+.menu-art canvas {
+  width: 100%;
+  height: 100%;
+}
+.menu-optics[data-static] {
+  background: url(/images/menu-light.webp) center / cover;
+}
+.dark .menu-optics[data-static] {
+  background-image: url(/images/menu-dark.webp);
+}
+.main-menu[data-closing] .menu-layout {
+  opacity: 0.25;
+  transition: opacity 0.55s;
+}
+.menu-links,
+.menu-details {
+  pointer-events: auto;
+}
+.menu-index a:nth-child(1) svg {
+  color: #f86757;
+}
+.menu-index a:nth-child(2) svg {
+  color: #ecb42c;
+}
+.menu-index a:nth-child(3) svg {
+  color: #32c991;
+}
+.menu-index a:nth-child(4) svg {
+  color: #449aff;
+}
+.menu-index a:nth-child(5) svg {
+  color: #b379fe;
+}
+
+.menu-layout {
+  display: grid;
+  pointer-events: none;
+  grid-template-rows: 1fr auto;
+  padding: calc(var(--bar) + 2vh) 0 max(env(safe-area-inset-bottom), 3dvh)
+    min(39vw, 806px);
+}
+.menu-links {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  align-self: center;
+  padding-bottom: 4dvh;
+}
+.menu-index {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: clamp(50px, min(7.05vw, 11.8dvh), 148px);
+  font-weight: 500;
+  letter-spacing: -0.058em;
+  line-height: 1.06;
+  margin-left: -0.043em;
+}
+.menu-index a {
+  display: block;
+  position: relative;
+  overflow: clip;
+  overflow-clip-margin: 0.04em;
+  scroll-margin-block: var(--bar);
+}
+.menu-index .menu-line {
+  position: relative;
+  padding-right: 0.67em;
+}
+.menu-line {
+  display: flex;
+  align-items: center;
+}
+.menu-word {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.menu-point {
+  position: absolute;
+  left: calc(100% - 0.55em);
+  bottom: 0.142em;
+  width: 0.115em;
+  height: 0.115em;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 25deg,
+    #fbd856,
+    #68efab,
+    #46bafe,
+    #8368fa,
+    #ff6254,
+    #fbd856
+  );
+  opacity: 0;
+  transition:
+    opacity 0.25s,
+    transform 0.4s;
+}
+[aria-current] .menu-point {
+  opacity: 1;
+}
+.menu-index svg {
+  position: absolute;
+  right: 0.015em;
+  width: 0.43em;
+  height: 0.43em;
+  transform: translate(-40%, 40%) scale(0.6);
+  opacity: 0;
+  transition:
+    opacity 0.3s,
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.menu-index a:is(:hover, :focus-visible) .menu-word {
+  transform: translateX(0.105em);
+}
+.menu-index a:is(:hover, :focus-visible) svg {
+  opacity: 1;
+  transform: none;
+}
+.menu-index a:is(:hover, :focus-visible) .menu-point {
+  opacity: 0;
+  transform: scale(0);
+}
+.menu-profiles,
+.menu-details {
+  color: var(--sub);
+  font-size: clamp(11px, 0.82vw, 16px);
+}
+.menu-profiles {
+  display: grid;
+  margin-bottom: 0.6em;
+}
+.menu-profiles a,
+.menu-details > :is(a, span) {
+  overflow: hidden;
+  padding: 0.6em 0;
+}
+.menu-profiles .menu-line {
+  gap: 0.55em;
+}
+.menu-profiles a:hover,
+.menu-details a:hover {
+  color: var(--ink);
+}
+.menu-profiles a:hover svg {
+  transform: translate(2px, -2px);
+}
+.menu-details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  padding-top: 1.35em;
+}
+.menu-base {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--line);
+}
+.menu-details a {
+  text-transform: none;
+  letter-spacing: 0;
+}
+@media (max-width: 520px), (max-aspect-ratio: 1/1) {
+  .menu-layout {
+    padding-left: 0;
+    padding-top: max(var(--bar), 22dvh);
+  }
+  .menu-links {
+    flex-direction: column;
+    align-items: start;
+    gap: 5dvh;
+  }
+  .menu-index {
+    font-size: clamp(44px, min(15.6vw, 10dvh), 98px);
+    line-height: 1.07;
+  }
+  .menu-profiles {
+    display: flex;
+    gap: 2.2em;
+    margin-bottom: 0;
+  }
+  .menu-profiles a {
+    padding-block: 1.1em;
+  }
+  .menu-optics {
+    left: 74%;
+    top: 21%;
+    width: max(124vw, 76dvh);
+  }
+  .menu-art {
+    mask-image:
+      linear-gradient(
+        to bottom,
+        #0002,
+        #0004 7%,
+        #000 14%,
+        #000 22%,
+        #0004 34%,
+        transparent 57%
+      ),
+      linear-gradient(65deg, transparent 37%, #0006 55%, #000 74%);
+  }
+}
+@media (max-width: 540px) {
+  .menu-label {
+    display: none;
+  }
+  .menu-bars {
+    width: 24px;
+  }
+  .menu-toggle {
+    margin-right: -10px;
+  }
+  .menu-details {
+    font-size: 10px;
+  }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 540px) {
+  .menu-bar,
+  [data-scrolled] .menu-bar {
+    height: 60px;
+  }
+  .menu-layout {
+    padding-block: 61px max(4px, env(safe-area-inset-bottom));
+  }
+  .menu-index {
+    font-size: clamp(36px, 11.5dvh, 60px);
+  }
+  .menu-links {
+    padding-bottom: 2dvh;
+  }
+  .menu-details {
+    padding-top: 0.55em;
+  }
+}
+@media (max-height: 430px) {
+  .menu-bar:before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(-1 * var(--pad));
+    z-index: -1;
+    background: linear-gradient(to bottom, var(--bg) 15%, transparent);
+  }
+  .menu-details {
+    font-size: 10px;
+  }
+  .menu-curtain {
+    scroll-padding-top: var(--bar);
+  }
+}
+@media (max-aspect-ratio: 1/1) and (max-height: 700px) {
+  .menu-art {
+    mask-image:
+      linear-gradient(
+        to bottom,
+        #0002,
+        #0004 9%,
+        #000 16%,
+        #000b 23%,
+        #0002 32%,
+        transparent 58%
+      ),
+      linear-gradient(65deg, transparent 37%, #0006 55%, #000 74%);
+  }
+}

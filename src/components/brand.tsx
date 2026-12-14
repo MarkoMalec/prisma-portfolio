@@ -1,8 +1,15 @@
-export function Brand({ id = "glass" }: { id?: string }) {
+export function Brand({
+  id = "glass",
+  onClick,
+}: {
+  id?: string;
+  onClick?: React.MouseEventHandler<HTMLAnchorElement>;
+}) {
   return (
     <a
       className="brand inline-flex items-center"
       href="#top"
+      onClick={onClick}
       aria-label="Prisma home"
     >
       <svg viewBox="0 0 52 46" fill="none" aria-hidden="true">

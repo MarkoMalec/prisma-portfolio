@@ -6,17 +6,8 @@ import { preload } from "react-dom";
 
 export default function Hero() {
   // The plate is fetched by beam.ts only after three.js loads; start it with the HTML instead.
-  // shortcut: follows the system theme, so a stored theme override that differs from it preloads the other plate.
-  preload("/images/prism-dark.webp", {
-    as: "image",
-    fetchPriority: "high",
-    media: "(prefers-color-scheme: dark)",
-  });
-  preload("/images/prism-light.webp", {
-    as: "image",
-    fetchPriority: "high",
-    media: "(prefers-color-scheme: light)",
-  });
+  // shortcut: preloads the default dark plate only, so a stored light theme loads its plate late.
+  preload("/images/prism-dark.webp", { as: "image", fetchPriority: "high" });
   return (
     <section
       id="top"

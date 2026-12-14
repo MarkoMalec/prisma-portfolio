@@ -14,18 +14,17 @@ for (const colorScheme of ["dark", "light"] as const) {
       page.on("pageerror", (error) => errors.push(error.message));
       await page.goto("/");
       await expect(page.locator(".incident button")).toBeHidden();
-      await expect(page.locator("html")).toHaveClass(new RegExp(colorScheme));
+      // Dark is the default whatever the system prefers.
+      await expect(page.locator("html")).toHaveClass(/dark/);
       const sound = page.locator(".sound");
       await sound.click();
       await expect(sound).toHaveAttribute("aria-pressed", "true");
       await sound.click();
       await page.locator(".theme").click();
       await page.reload();
-      await expect(page.locator("html")).toHaveClass(
-        new RegExp(mobile ? "dark" : "light"),
-      );
+      await expect(page.locator("html")).toHaveClass(/light/);
       await page.locator(".theme").click();
-      await expect(page.locator("html")).toHaveClass(new RegExp(colorScheme));
+      await expect(page.locator("html")).toHaveClass(/dark/);
       if (mobile) {
         await page.getByRole("button", { name: "Open menu" }).click();
         await page
@@ -128,20 +127,21 @@ test("Motion, WebGL and the complete scroll path", async ({ page }) => {
     }
     await page.screenshot({ path: test.info().outputPath(id + ".png") });
   }
-  expect(
-    await page
-      .locator("canvas")
-      .evaluateAll((els) =>
-        els.map((c) => [
-          (c as HTMLCanvasElement).width > 300,
-          !c.dataset.mediaError,
-        ]),
-      ),
-  ).toEqual([
-    [true, true],
-    [true, true],
-    [true, true],
-  ]);
+  // The hero, two material studies and closing convergence stay on the page.
+  // The navigation renderer is mounted only while its dialog is open.
+  await expect(page.locator("canvas")).toHaveCount(4);
+  for (const selector of [
+    ".beam",
+    ".lr-canvas",
+    ".glass-canvas",
+    ".closing-line canvas",
+  ]) {
+    const canvas = page.locator(selector);
+    await expect
+      .poll(() => canvas.evaluate((el) => (el as HTMLCanvasElement).width))
+      .toBeGreaterThan(300);
+    await expect(canvas).not.toHaveAttribute("data-media-error");
+  }
   expect(errors).toEqual([]);
 });
 test("Readable without WebGL", async ({ page }) => {
@@ -170,6 +170,13 @@ test("Readable without WebGL", async ({ page }) => {
     .locator("#about")
     .evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
   await expect(page.locator(".glass-canvas")).toBeAttached();
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await expect(page.locator(".menu-optics")).toHaveCSS(
+    "background-image",
+    /menu-(dark|light).webp/,
+  );
+  await page.getByRole("dialog").getByRole("link", { name: "Work" }).click();
+  await expect(page).toHaveURL(/#work$/);
 });
 
 test("A slow prism decode never exposes the finished spectrum before the intro", async ({

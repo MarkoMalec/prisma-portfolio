@@ -16,6 +16,12 @@ Captured in Chrome with Playwright. Tablet and phone captures use touch emulatio
 | About | [Desktop](dark-1440-about.webp) · [Phone](dark-390-about.webp) | [Desktop](light-1440-about.webp) · [Phone](light-390-about.webp) |
 | Contact | [Desktop](dark-1440-contact.webp) · [Phone](dark-390-contact.webp) | [Desktop](light-1440-contact.webp) · [Phone](light-390-contact.webp) |
 
+## Main menu
+
+Watch the [desktop menu](menu-desktop.mp4) in dark mode or the [phone menu](menu-phone.mp4) in light mode. The clips show Chromium at 25 frames per second with the Playwright clock. They include pointer movement over the links and a horizontal swipe across the glass. The older hero and section captures above predate the full-screen menu.
+
+The menu uses the section and profile data in `src/content/en.ts`. Its triangular frames, spectral lighting and diffusion are rendered in `src/lib/menu-prism.ts`. The two `public/images/menu-*.webp` files are stills from the WebGL canvas. Capture both themes again if the geometry or lighting changes.
+
 ## Checks
 
 [Sloth brand cover](sloth-cover.webp) and [SmartSite workflow cover](smartsite-cover.webp) show the artwork at rest. The Sloth cover uses the current site logo. Its original booking screenshot is still available in the project dialog.

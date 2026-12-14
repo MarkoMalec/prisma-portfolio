@@ -170,39 +170,10 @@ svg.lucide {
 .brand svg {
   height: 1.35em;
 }
-.wide-nav {
-  gap: clamp(29px, 3vw, 60px);
-  margin-right: 12vw;
-  font-size: clamp(14px, 1.04vw, 20px);
-}
-.wide-nav a {
-  padding: 14px 0;
-  color: var(--sub);
-  position: relative;
-}
-.wide-nav a:after {
-  content: "";
-  position: absolute;
-  bottom: 6px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--rainbow);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.35s;
-}
-.wide-nav a:is([aria-current], :hover) {
-  color: var(--ink);
-}
-.wide-nav a:is([aria-current], :hover):after {
-  transform: none;
-}
 .header-controls {
   gap: clamp(13px, 1.5vw, 30px);
 }
-.theme,
-.menu-toggle {
+.theme {
   display: grid;
   place-items: center;
   width: 44px;
@@ -211,7 +182,6 @@ svg.lucide {
 .theme:hover {
   transform: rotate(22deg);
 }
-.menu-toggle,
 .dark .in-light,
 html:not(.dark) .in-dark {
   display: none;
@@ -741,8 +711,7 @@ h2 {
   background: #050508aa;
   backdrop-filter: blur(12px);
 }
-.case,
-.menu-sheet {
+.case {
   background: var(--surface);
   border-color: var(--line);
   border-radius: 8px;
@@ -829,18 +798,6 @@ h2 {
   place-items: center;
   right: 12px;
   top: 12px;
-}
-.menu-sheet {
-  padding: 30px;
-}
-.menu-sheet nav {
-  margin-top: 2rem;
-}
-.menu-sheet nav a {
-  padding: 0.32em 0;
-  font-size: 32px;
-  letter-spacing: -0.055em;
-  border-bottom: 1px solid var(--line);
 }
 .expertise,
 .contact-grid {
@@ -1087,10 +1044,6 @@ html:not(.dark) .diagram {
   }
 }
 @media (max-width: 1100px) {
-  .wide-nav {
-    gap: 2.2vw;
-    margin-right: 8vw;
-  }
   .summary {
     max-width: 36vw;
   }
@@ -1120,13 +1073,6 @@ html:not(.dark) .diagram {
   :root {
     --pad: 4.7vw;
     --bar: 76px;
-  }
-  .wide-nav {
-    display: none;
-  }
-  .menu-toggle {
-    display: grid;
-    margin-right: -10px;
   }
   .header-controls {
     gap: 10px;
