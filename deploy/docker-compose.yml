@@ -1,0 +1,15 @@
+# Lives on the Pi at ~/prisma-deploy/docker-compose.yml
+name: prisma
+services:
+  app:
+    image: ghcr.io/markomalec/prisma-portfolio:${PRISMA_TAG:-latest}
+    env_file: [.env]
+    restart: unless-stopped
+    # Loopback only: Apache terminates TLS and proxies in.
+    ports: ["127.0.0.1:3020:3000"]
+    volumes: [image-cache:/app/.next/cache]
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+volumes:
+  image-cache:
