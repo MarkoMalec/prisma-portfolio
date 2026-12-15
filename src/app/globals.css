@@ -272,7 +272,7 @@ html:not(.dark) .in-dark {
 }
 .hero::before {
   z-index: 1;
-  opacity: 0.056;
+  opacity: 0.046;
   mask-image: radial-gradient(ellipse at 67% 46%, #000, #0009);
 }
 .photo::after {
