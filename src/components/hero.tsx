@@ -40,18 +40,6 @@ export default function Hero() {
           </div>
         </div>
       </div>
-      <div className="scale mono" aria-hidden="true">
-        <div className="flex justify-between">
-          <span>Visible spectrum</span>
-          <span>λ / nm</span>
-        </div>
-        <div className="ruler" />
-        <div className="flex justify-between">
-          {[700, 620, 540, 460, 380].map((n) => (
-            <span key={n}>{n}</span>
-          ))}
-        </div>
-      </div>
       <div className="hero-foot wrap flex items-center justify-between">
         <a className="scroll mono flex items-center" href="#approach">
           <span>
